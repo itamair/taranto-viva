@@ -176,10 +176,8 @@
       // Trigger an Initial React on Zoom End function.
       this.markersResizeOnZoomEnd(mapid, map, features, markers, markersOriginalSizes);
 
-      // Ajax popups are loaded on demand by the Leaflet module on popup open.
-      // Preloading all of them here (ajaxImportAllMarkersPopups) fired one
-      // request per marker on page load (500+ on the home map), overloading
-      // the server and defeating the purpose of Ajax popups.
+      // Ajax popups are loaded on demand when they open, see
+      // feature_bind_popup() in leaflet_drupal_overrides.js.
 
       // Set Permanent Tooltip Visibility.
       this.setPermanentTooltipVisibility(mapid, map);
@@ -205,55 +203,6 @@
         icon.addEventListener('mouseleave', () => {
           icon.style.transform = icon.style.transform.replace(' scale(1.2)', '');
         });
-      }
-    },
-
-    /**
-     * Import all marker popups via AJAX.
-     *
-     * @param {object} markers
-     *   The markers collection.
-     */
-    ajaxImportAllMarkersPopups: function(markers) {
-      if (!markers) {
-        return;
-      }
-
-      for (const i in markers) {
-        if (!markers.hasOwnProperty(i)) {
-          continue;
-        }
-
-        const popup = markers[i].getPopup();
-        if (!popup || !popup._source || !popup._source._popup) {
-          continue;
-        }
-
-        const element = document.createElement('div');
-        element.innerHTML = popup._source._popup._content;
-        const content = $('[data-leaflet-ajax-popup]', element);
-
-        if (content.length) {
-          const url = content.data('leaflet-ajax-popup');
-
-          $.get({url: url}).done(function (response) {
-            // Not super clear where data is coming from (when),
-            // so we check all the following responses indexes.
-            let data = null;
-
-            if (response[1] && response[1].command === "insert") {
-              data = response[1].data;
-            } else if (response[2] && response[2].command === "insert") {
-              data = response[2].data;
-            }
-
-            if (data) {
-              popup.setContent(data);
-            }
-          }).fail(function(jqXHR, textStatus, errorThrown) {
-            console.warn('Failed to load popup content:', textStatus, errorThrown);
-          });
-        }
       }
     },
 
