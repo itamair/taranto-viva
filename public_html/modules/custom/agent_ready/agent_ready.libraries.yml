@@ -1,6 +1,6 @@
 webmcp:
+  # Loaded in the <head> without dependencies, so the tools are registered as
+  # early as possible, before the (large) map settings and footer scripts.
+  header: true
   js:
     js/agent_ready.webmcp.js: {}
-  dependencies:
-    - core/drupal
-    - core/drupalSettings

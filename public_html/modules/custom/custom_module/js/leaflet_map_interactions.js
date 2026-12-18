@@ -176,8 +176,10 @@
       // Trigger an Initial React on Zoom End function.
       this.markersResizeOnZoomEnd(mapid, map, features, markers, markersOriginalSizes);
 
-      // Ajax Import all Markers Popups.
-      this.ajaxImportAllMarkersPopups(markers);
+      // Ajax popups are loaded on demand by the Leaflet module on popup open.
+      // Preloading all of them here (ajaxImportAllMarkersPopups) fired one
+      // request per marker on page load (500+ on the home map), overloading
+      // the server and defeating the purpose of Ajax popups.
 
       // Set Permanent Tooltip Visibility.
       this.setPermanentTooltipVisibility(mapid, map);

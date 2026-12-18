@@ -2,36 +2,46 @@
  * @file
  * Registers WebMCP tools so that in-browser AI agents can use the site.
  *
- * Supports both the current document.modelContext API and the earlier
- * navigator.modelContext one. Does nothing in browsers without WebMCP.
+ * Loaded in the document head with no dependencies, so the tools are
+ * registered on page load. Supports both the current document.modelContext
+ * API and the earlier navigator.modelContext one; does nothing in browsers
+ * without WebMCP. Drupal settings are read lazily, when a tool runs.
  */
-((Drupal, drupalSettings) => {
+(() => {
   const modelContext = document.modelContext || navigator.modelContext;
   if (!modelContext || typeof modelContext.registerTool !== 'function') {
     return;
   }
 
-  const settings = drupalSettings.agentReady || {};
-  const pathSettings = drupalSettings.path || {};
-  const basePath = pathSettings.baseUrl || '/';
-  const prefix = pathSettings.pathPrefix || '';
+  /**
+   * Gets the module settings, available once drupalSettings is parsed.
+   *
+   * @return {object}
+   *   The agentReady settings.
+   */
+  const getSettings = () =>
+    (window.drupalSettings && window.drupalSettings.agentReady) || {};
 
   /**
    * Builds a same-origin URL for a site path, with the language prefix.
    *
    * @param {string} path
    *   The path, with leading slash.
-   * @param {boolean} localized
-   *   Whether to add the current language prefix.
    *
    * @return {URL}
    *   The URL.
    */
-  const siteUrl = (path, localized = true) =>
-    new URL(
-      `${basePath}${localized ? prefix : ''}${String(path).replace(/^\/+/, '')}`,
+  const siteUrl = (path) => {
+    const pathSettings = (window.drupalSettings && window.drupalSettings.path) || {};
+    const basePath = pathSettings.baseUrl || '/';
+    const prefix =
+      pathSettings.pathPrefix ||
+      (document.documentElement.lang ? `${document.documentElement.lang}/` : '');
+    return new URL(
+      `${basePath}${prefix}${String(path).replace(/^\/+/, '')}`,
       window.location.origin,
     );
+  };
 
   /**
    * Converts an HTML string to plain text.
@@ -65,7 +75,7 @@
       },
       annotations: { readOnlyHint: true },
       async execute({ query }) {
-        const url = siteUrl(settings.searchPath || '/search/node');
+        const url = siteUrl(getSettings().searchPath || '/search/node');
         url.searchParams.set('keys', query);
         const html = await fetch(url).then((response) => response.text());
         const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -106,7 +116,7 @@
       },
       annotations: { readOnlyHint: true },
       async execute({ query = '', limit = 20 }) {
-        const endpoint = settings.placesEndpoint || '/taranto_viva_geoplaces_geojson';
+        const endpoint = getSettings().placesEndpoint || '/taranto_viva_geoplaces_geojson';
         const data = await fetch(siteUrl(endpoint)).then((response) =>
           response.json(),
         );
@@ -172,4 +182,4 @@
       // A tool with the same name may already be registered.
     }
   });
-})(Drupal, drupalSettings);
+})();
