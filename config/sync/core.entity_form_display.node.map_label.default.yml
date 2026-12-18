@@ -14,7 +14,7 @@ dependencies:
   module:
     - paragraphs
     - path
-    - text
+    - text_with_summary
 id: node.map_label.default
 targetEntityType: node
 bundle: map_label

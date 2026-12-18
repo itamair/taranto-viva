@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.page
   module:
-    - text
+    - text_with_summary
     - tmgmt_content
 third_party_settings:
   tmgmt_content:
@@ -17,7 +17,7 @@ id: node.page.body
 field_name: body
 entity_type: node
 bundle: page
-label: 'Body (for RAG indexing)'
+label: Body
 description: ''
 required: false
 translatable: true

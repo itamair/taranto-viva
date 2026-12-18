@@ -32,7 +32,7 @@ dependencies:
     - link
     - paragraphs
     - path
-    - text
+    - text_with_summary
     - uuid_extra
     - viewfield
 third_party_settings:

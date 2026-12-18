@@ -1,6 +1,6 @@
-langcode: en
+langcode: it
 organization_type: Organization
-organization_name: 'Taranto-Viva.com'
+organization_name: Taranto-Viva.com
 organization_description: 'Taranto-Viva.com is an open-source digital platform that documents, explores and promotes the historical, cultural, archaeological, naturalistic and landscape heritage of the city of Taranto (Apulia, Italy) and its surroundings, through interactive maps, georeferenced content and the civic sharing of territorial knowledge.'
 logo_path: themes/taranto_viva/logo.svg
 email: info@taranto-viva.com
@@ -26,15 +26,15 @@ key_pages:
     path: /main_map
     description: 'Interactive map of places of interest, images, events and territorial reports in Taranto.'
   -
-    title: About
+    title: Informazioni
     path: /about
     description: 'What Taranto-Viva.com is, its goals and who is behind it.'
   -
-    title: 'Places of Interest'
+    title: 'Luoghi di Interesse'
     path: /places_of_interest
     description: 'Catalogue of georeferenced historical, cultural and natural places of interest.'
   -
-    title: Images
+    title: Immagini
     path: /geo-images
     description: 'Georeferenced photo archive of the territory.'
   -

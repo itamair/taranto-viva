@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.territorial_report
   module:
-    - text
+    - text_with_summary
 id: node.territorial_report.body
 field_name: body
 entity_type: node

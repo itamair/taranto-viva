@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.geoplace
   module:
-    - text
+    - text_with_summary
     - tmgmt_content
 third_party_settings:
   tmgmt_content:

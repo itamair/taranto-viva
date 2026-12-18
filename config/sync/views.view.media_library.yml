@@ -6,7 +6,6 @@ dependencies:
     - core.entity_view_mode.media.media_library
     - image.style.media_library
     - taxonomy.vocabulary.project_namespace
-    - taxonomy.vocabulary.tags
   module:
     - better_exposed_filters
     - media

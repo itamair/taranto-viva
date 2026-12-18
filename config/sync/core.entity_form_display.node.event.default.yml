@@ -39,6 +39,7 @@ dependencies:
     - paragraphs
     - path
     - text
+    - text_with_summary
     - uuid_extra
 third_party_settings:
   field_group:

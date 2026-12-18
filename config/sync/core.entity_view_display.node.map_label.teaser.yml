@@ -13,7 +13,7 @@ dependencies:
     - field.field.node.map_label.field_zoom_visibility
     - node.type.map_label
   module:
-    - text
+    - text_with_summary
     - user
 id: node.map_label.teaser
 targetEntityType: node
@@ -41,4 +41,5 @@ hidden:
   field_project_namespace: true
   field_zoom_visibility: true
   langcode: true
+  search_api_excerpt: true
   uuid: true

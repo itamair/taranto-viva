@@ -44,9 +44,9 @@ dependencies:
   module:
     - better_exposed_filters
     - color_field
+    - custom_module
     - geofield
     - geofield_311
-    - custom_module
     - leaflet_views
     - media
     - node
@@ -56,7 +56,7 @@ dependencies:
     - taxonomy
     - user
 id: bici_e_radici_monopoli_14_09_25
-label: 'Bici e Radici - Monopoli 14/9 2025 - Percorsi'
+label: 'Apulian Aqueduct Cycle Route'
 module: views
 description: ''
 tag: ''

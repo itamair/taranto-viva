@@ -6,7 +6,7 @@ dependencies:
     - block_content.type.basic
     - field.storage.block_content.body
   module:
-    - text
+    - text_with_summary
     - tmgmt_content
 third_party_settings:
   tmgmt_content:
@@ -17,7 +17,7 @@ id: block_content.basic.body
 field_name: body
 entity_type: block_content
 bundle: basic
-label: 'Body (for RAG indexing)'
+label: Body
 description: ''
 required: false
 translatable: true

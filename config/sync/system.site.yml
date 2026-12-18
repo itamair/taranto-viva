@@ -9,7 +9,6 @@ page:
   403: /user/login
   404: ''
   front: /main_map
-admin_compact_mode: false
 weight_select_max: 100
 default_langcode: it
 mail_notification: ''

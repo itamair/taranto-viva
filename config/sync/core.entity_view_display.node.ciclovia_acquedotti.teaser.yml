@@ -15,7 +15,7 @@ dependencies:
     - field.field.node.ciclovia_acquedotti.field_tratta_ciclovia_aqp
     - node.type.ciclovia_acquedotti
   module:
-    - text
+    - text_with_summary
     - user
 id: node.ciclovia_acquedotti.teaser
 targetEntityType: node
@@ -45,4 +45,5 @@ hidden:
   field_project_namespace: true
   field_tratta_ciclovia_aqp: true
   langcode: true
+  search_api_excerpt: true
   uuid: true

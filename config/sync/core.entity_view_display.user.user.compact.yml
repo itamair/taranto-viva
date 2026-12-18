@@ -35,7 +35,10 @@ content:
     weight: 0
     region: content
 hidden:
+  created: true
   field_forename: true
   field_surname: true
   langcode: true
   member_for: true
+  search_api_excerpt: true
+  uuid: true

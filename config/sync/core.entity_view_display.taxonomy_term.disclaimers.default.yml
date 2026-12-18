@@ -6,7 +6,6 @@ dependencies:
     - taxonomy.vocabulary.disclaimers
   module:
     - layout_builder
-    - layout_discovery
 third_party_settings:
   layout_builder:
     enabled: false

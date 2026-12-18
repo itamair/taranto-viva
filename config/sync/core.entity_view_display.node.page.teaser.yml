@@ -9,7 +9,7 @@ dependencies:
     - field.field.node.page.field_media_image
     - node.type.page
   module:
-    - text
+    - text_with_summary
     - user
 _core:
   default_config_hash: cSv5lDnbIgDug475Hdz3woED2XMqYv3awI-J9u1JLbY

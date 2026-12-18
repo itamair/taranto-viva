@@ -16,7 +16,7 @@ dependencies:
   module:
     - paragraphs
     - path
-    - text
+    - text_with_summary
 id: node.ciclovia_acquedotti.default
 targetEntityType: node
 bundle: ciclovia_acquedotti

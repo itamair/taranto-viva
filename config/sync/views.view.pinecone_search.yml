@@ -9,7 +9,7 @@ dependencies:
   module:
     - custom_module
     - search_api
-    - text
+    - text_with_summary
 id: pinecone_search
 label: 'Pinecone Search'
 module: views

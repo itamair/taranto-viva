@@ -13,7 +13,7 @@ dependencies:
     - node.type.article
   module:
     - svg_image
-    - text
+    - text_with_summary
     - user
 _core:
   default_config_hash: 4NcL2hSQZBpJbYtNuh5jC6kyQTcAc1m5bQpTegEWEso
@@ -57,4 +57,5 @@ hidden:
   feeds_item: true
   field_tags: true
   langcode: true
+  search_api_excerpt: true
   uuid: true
