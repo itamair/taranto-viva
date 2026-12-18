@@ -1,0 +1,6 @@
+webmcp:
+  js:
+    js/agent_ready.webmcp.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

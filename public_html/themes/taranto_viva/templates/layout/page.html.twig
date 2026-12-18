@@ -93,6 +93,9 @@
       <div id="main" class="layout-main">
         <div class="main-content">
           <a id="main-content" tabindex="-1"></a>
+          {% if front_page_heading %}
+            <h1 class="visually-hidden">{{ front_page_heading }}</h1>
+          {% endif %}
           {{ page.hero }}
           <div class="main-content__container container">
             {{ page.highlighted }}

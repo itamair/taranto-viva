@@ -1,0 +1,5 @@
+agent_ready.settings:
+  title: 'Agent Ready'
+  description: 'Configure structured data, llms.txt, Markdown negotiation, MCP Server Card and WebMCP tools for AI agents.'
+  route_name: agent_ready.settings
+  parent: system.admin_config_services

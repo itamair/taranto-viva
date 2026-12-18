@@ -76,3 +76,12 @@ Disallow: /index.php/user/login
 Disallow: /index.php/user/logout
 Disallow: /index.php/media/oembed
 Disallow: /index.php/*/media/oembed
+
+# Content Signals (https://contentsignals.org/), for the "User-agent: *" group.
+# search: building a search index and showing links and short excerpts.
+# ai-input: using content as real-time input for AI answers (RAG, grounding).
+# ai-train: training or fine-tuning AI models.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Resources for AI agents: https://www.taranto-viva.com/llms.txt
+Sitemap: https://www.taranto-viva.com/sitemap.xml

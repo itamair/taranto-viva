@@ -1,0 +1,88 @@
+langcode: en
+organization_type: Organization
+organization_name: 'Taranto-Viva.com'
+organization_description: 'Taranto-Viva.com is an open-source digital platform that documents, explores and promotes the historical, cultural, archaeological, naturalistic and landscape heritage of the city of Taranto (Apulia, Italy) and its surroundings, through interactive maps, georeferenced content and the civic sharing of territorial knowledge.'
+logo_path: themes/taranto_viva/logo.svg
+email: info@taranto-viva.com
+contact_path: /contact
+area_served: 'Taranto, Apulia, Italy'
+founder_name: 'Italo Mairo'
+founder_url: 'https://www.linkedin.com/in/italomairo/'
+same_as:
+  - 'https://github.com/itamair/taranto-viva'
+search_path: /search/node
+node_types:
+  article: Article
+  ciclovia_acquedotti: Place
+  event: Event
+  geoimage: Photograph
+  geojson_geometry: Place
+  geoplace: Place
+  map_label: Place
+  territorial_report: Report
+key_pages:
+  -
+    title: 'Home | Map'
+    path: /main_map
+    description: 'Interactive map of places of interest, images, events and territorial reports in Taranto.'
+  -
+    title: About
+    path: /about
+    description: 'What Taranto-Viva.com is, its goals and who is behind it.'
+  -
+    title: 'Places of Interest'
+    path: /places_of_interest
+    description: 'Catalogue of georeferenced historical, cultural and natural places of interest.'
+  -
+    title: Images
+    path: /geo-images
+    description: 'Georeferenced photo archive of the territory.'
+  -
+    title: Events
+    path: /events
+    description: 'Events taking place in Taranto and its surroundings.'
+  -
+    title: Reports
+    path: /territorial_reports
+    description: 'Civic territorial reports submitted by citizens.'
+  -
+    title: 'Apulian Aqueduct Cycle Route'
+    path: /ciclovia-acquedotto-pugliese
+    description: 'Map and stages of the Apulian Aqueduct cycle route.'
+  -
+    title: 'Mediterranean Games | Taranto 2026'
+    path: /mediterranean_games_taranto_2026_map
+    description: 'Map of the venues of the XX Mediterranean Games Taranto 2026.'
+  -
+    title: Contact
+    path: /contact
+    description: 'Contact form to reach the Taranto-Viva.com team.'
+  -
+    title: 'Privacy and Cookies Policy'
+    path: /privacy-cookies-policy
+    description: 'Privacy and cookies policy (legal).'
+data_endpoints:
+  -
+    title: 'Places of interest (GeoJSON)'
+    path: /taranto_viva_geoplaces_geojson
+    description: 'GeoJSON FeatureCollection of all published places of interest.'
+  -
+    title: 'Georeferenced images (GeoJSON)'
+    path: /taranto_viva_geoimages_geojson
+    description: 'GeoJSON FeatureCollection of all georeferenced images.'
+  -
+    title: 'Territorial reports (GeoJSON)'
+    path: /taranto_viva_territorial_reports_geojson
+    description: 'GeoJSON FeatureCollection of civic territorial reports.'
+  -
+    title: 'XML Sitemap'
+    path: /sitemap.xml
+    description: 'Full list of indexable pages.'
+markdown_enabled: true
+link_header_enabled: true
+webmcp_enabled: true
+mcp_server_name: com.taranto-viva/drupal
+mcp_server_version: 1.0.0
+mcp_endpoint_path: /mcp/post
+mcp_protocol_versions:
+  - '2025-03-26'

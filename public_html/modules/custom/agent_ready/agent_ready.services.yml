@@ -1,0 +1,34 @@
+services:
+  agent_ready.json_ld_builder:
+    class: Drupal\agent_ready\JsonLdBuilder
+    arguments:
+      - '@config.factory'
+      - '@current_route_match'
+      - '@path.matcher'
+      - '@language_manager'
+      - '@request_stack'
+      - '@title_resolver'
+      - '@file_url_generator'
+  Drupal\agent_ready\JsonLdBuilder: '@agent_ready.json_ld_builder'
+
+  agent_ready.llms_txt_builder:
+    class: Drupal\agent_ready\LlmsTxtBuilder
+    arguments:
+      - '@config.factory'
+      - '@language_manager'
+  Drupal\agent_ready\LlmsTxtBuilder: '@agent_ready.llms_txt_builder'
+
+  agent_ready.markdown_converter:
+    class: Drupal\agent_ready\MarkdownConverter
+  Drupal\agent_ready\MarkdownConverter: '@agent_ready.markdown_converter'
+
+  agent_ready.http_middleware.markdown_negotiation:
+    class: Drupal\agent_ready\StackMiddleware\AgentReadyMiddleware
+    arguments:
+      - '@config.factory'
+      - '@agent_ready.markdown_converter'
+      - '@agent_ready.llms_txt_builder'
+    tags:
+      # Must wrap page_cache (priority 200) so cached HTML is converted on
+      # the way out and the page cache only ever stores the HTML variant.
+      - { name: http_middleware, priority: 260 }

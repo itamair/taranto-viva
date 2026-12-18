@@ -6,6 +6,7 @@ module:
   address: 0
   admin_toolbar: 0
   admin_toolbar_tools: 0
+  agent_ready: 0
   ai: 0
   ai_agents: 0
   ai_agents_explorer: 0

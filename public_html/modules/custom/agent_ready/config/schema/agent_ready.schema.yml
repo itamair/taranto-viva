@@ -1,0 +1,94 @@
+agent_ready.settings:
+  type: config_object
+  label: 'Agent Ready settings'
+  mapping:
+    organization_type:
+      type: string
+      label: 'Schema.org organization type'
+    organization_name:
+      type: label
+      label: 'Organization name'
+    organization_description:
+      type: text
+      label: 'Organization description'
+    logo_path:
+      type: string
+      label: 'Logo path'
+    email:
+      type: email
+      label: 'Contact email'
+    contact_path:
+      type: path
+      label: 'Contact page path'
+    area_served:
+      type: label
+      label: 'Area served'
+    founder_name:
+      type: label
+      label: 'Founder name'
+    founder_url:
+      type: uri
+      label: 'Founder profile URL'
+    same_as:
+      type: sequence
+      label: 'sameAs profile URLs'
+      sequence:
+        type: uri
+        label: 'Profile URL'
+    search_path:
+      type: path
+      label: 'Site search path'
+    node_types:
+      type: sequence
+      label: 'Schema.org type per content type'
+      sequence:
+        type: string
+        label: 'Schema.org type'
+    key_pages:
+      type: sequence
+      label: 'Key pages listed in llms.txt'
+      sequence:
+        type: agent_ready.link
+    data_endpoints:
+      type: sequence
+      label: 'Data endpoints listed in llms.txt'
+      sequence:
+        type: agent_ready.link
+    markdown_enabled:
+      type: boolean
+      label: 'Serve Markdown on Accept: text/markdown'
+    link_header_enabled:
+      type: boolean
+      label: 'Emit RFC 8288 Link headers'
+    webmcp_enabled:
+      type: boolean
+      label: 'Register WebMCP tools'
+    mcp_server_name:
+      type: string
+      label: 'MCP server name (reverse-DNS)'
+    mcp_server_version:
+      type: string
+      label: 'MCP server version'
+    mcp_endpoint_path:
+      type: path
+      label: 'MCP endpoint path'
+    mcp_protocol_versions:
+      type: sequence
+      label: 'Supported MCP protocol versions'
+      sequence:
+        type: string
+        label: 'Protocol version'
+
+agent_ready.link:
+  type: mapping
+  label: 'Link'
+  mapping:
+    title:
+      type: label
+      label: 'Title'
+    path:
+      type: path
+      label: 'Path'
+    description:
+      type: label
+      label: 'Description'

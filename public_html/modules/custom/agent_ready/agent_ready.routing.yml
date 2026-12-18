@@ -1,0 +1,31 @@
+agent_ready.llms_txt:
+  path: '/llms.txt'
+  defaults:
+    _controller: '\Drupal\agent_ready\Controller\AgentReadyController::llmsTxt'
+  requirements:
+    # Public, read-only metadata meant for crawlers and AI agents.
+    _access: 'TRUE'
+
+agent_ready.mcp_server_card:
+  path: '/.well-known/mcp/server-card.json'
+  defaults:
+    _controller: '\Drupal\agent_ready\Controller\AgentReadyController::serverCard'
+  requirements:
+    # Public, read-only metadata meant for crawlers and AI agents.
+    _access: 'TRUE'
+
+agent_ready.ai_catalog:
+  path: '/.well-known/ai-catalog.json'
+  defaults:
+    _controller: '\Drupal\agent_ready\Controller\AgentReadyController::aiCatalog'
+  requirements:
+    # Public, read-only metadata meant for crawlers and AI agents.
+    _access: 'TRUE'
+
+agent_ready.settings:
+  path: '/admin/config/services/agent-ready'
+  defaults:
+    _form: '\Drupal\agent_ready\Form\AgentReadySettingsForm'
+    _title: 'Agent Ready'
+  requirements:
+    _permission: 'administer site configuration'

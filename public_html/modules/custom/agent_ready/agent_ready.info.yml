@@ -1,0 +1,6 @@
+name: 'Agent Ready'
+type: module
+description: 'Makes the site readable by AI agents: JSON-LD, llms.txt, Markdown negotiation, Link headers, MCP Server Card and WebMCP tools.'
+package: Custom
+core_version_requirement: ^11.1
+configure: agent_ready.settings

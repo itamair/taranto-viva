@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **DDEV**: All `drush` and `composer` commands must be prefixed with `ddev` (e.g. `ddev drush`, `ddev composer`)
 
 ## Custom Modules
+- `agent_ready`: Agent readiness — JSON-LD structured data, `/llms.txt`, Markdown on `Accept: text/markdown`, `Link` headers, MCP Server Card and WebMCP tools
 - `geocsm`: GeoCMS integration
 - `geofield_311`: Geofield 311 Drupal functionalities (depends on geofield_map, leaflet)
 - `italo_module`: General custom module for site-specific Drupal functionalities

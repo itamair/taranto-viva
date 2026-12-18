@@ -133,7 +133,23 @@
       // Append to the feature.popup.value the Google Maps Links corresponding to
       // the feature centroid location.
       let gmaps_links = feature_properties['content_type'] !== 'event' ? self.get_gmaps_links(lat, lng) : '';
-      lFeature.bindPopup(feature.popup.value + gmaps_links, popup_options);
+      // The popup body: either the rendered entity, or (with the
+      // "#rendered_entity_ajax" popup source) a placeholder that the Leaflet
+      // module replaces with the entity loaded via Ajax on popup open.
+      let popup_body = feature.popup.value;
+      lFeature.bindPopup(popup_body + gmaps_links, popup_options);
+
+      // Once the Ajax content replaced the placeholder, keep it as the popup
+      // body and append the Google Maps links again.
+      if (popup_body.includes('data-leaflet-ajax-popup') && gmaps_links.length > 0) {
+        lFeature.getPopup().on('contentupdate', function (e) {
+          const content = e.target.getContent();
+          if (typeof content === 'string' && popup_body.includes('data-leaflet-ajax-popup') && !content.includes('data-leaflet-ajax-popup')) {
+            popup_body = content;
+            e.target.setContent(popup_body + gmaps_links);
+          }
+        });
+      }
 
       // In case gmaps_links is not empty.
       if (gmaps_links.length > 0) {
@@ -146,7 +162,7 @@
             const lat = popup.getLatLng().lat;
             const lng = popup.getLatLng().lng;
             gmaps_links = self.get_gmaps_links(lat, lng);
-            popup.setContent(feature.popup.value + gmaps_links);
+            popup.setContent(popup_body + gmaps_links);
           }
             // Else, in case the google_map_place is defined, then generate a Google Maps
           // query based on that address.
@@ -156,7 +172,7 @@
           ) {
             // Define new gmaps_links
             gmaps_links = self.get_gmaps_links(lat, lng, feature_properties['google_maps_address']);
-            popup.setContent(feature.popup.value + gmaps_links);
+            popup.setContent(popup_body + gmaps_links);
           }
         });
     }
