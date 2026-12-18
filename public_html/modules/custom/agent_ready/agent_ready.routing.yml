@@ -2,6 +2,10 @@ agent_ready.llms_txt:
   path: '/llms.txt'
   defaults:
     _controller: '\Drupal\agent_ready\Controller\AgentReadyController::llmsTxt'
+    # Keep the URL unprefixed: the redirect module's route normalizer would
+    # otherwise redirect to /{langcode}/..., and web servers block
+    # /{langcode}/.well-known/... as a hidden path.
+    _disable_route_normalizer: TRUE
   requirements:
     # Public, read-only metadata meant for crawlers and AI agents.
     _access: 'TRUE'
@@ -10,6 +14,10 @@ agent_ready.mcp_server_card:
   path: '/.well-known/mcp/server-card.json'
   defaults:
     _controller: '\Drupal\agent_ready\Controller\AgentReadyController::serverCard'
+    # Keep the URL unprefixed: the redirect module's route normalizer would
+    # otherwise redirect to /{langcode}/..., and web servers block
+    # /{langcode}/.well-known/... as a hidden path.
+    _disable_route_normalizer: TRUE
   requirements:
     # Public, read-only metadata meant for crawlers and AI agents.
     _access: 'TRUE'
@@ -18,6 +26,10 @@ agent_ready.ai_catalog:
   path: '/.well-known/ai-catalog.json'
   defaults:
     _controller: '\Drupal\agent_ready\Controller\AgentReadyController::aiCatalog'
+    # Keep the URL unprefixed: the redirect module's route normalizer would
+    # otherwise redirect to /{langcode}/..., and web servers block
+    # /{langcode}/.well-known/... as a hidden path.
+    _disable_route_normalizer: TRUE
   requirements:
     # Public, read-only metadata meant for crawlers and AI agents.
     _access: 'TRUE'
