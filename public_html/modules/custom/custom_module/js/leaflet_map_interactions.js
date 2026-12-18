@@ -176,8 +176,8 @@
       // Trigger an Initial React on Zoom End function.
       this.markersResizeOnZoomEnd(mapid, map, features, markers, markersOriginalSizes);
 
-      // Ajax popups are loaded on demand when they open, see
-      // feature_bind_popup() in leaflet_drupal_overrides.js.
+      // Ajax popups are loaded on demand by the Leaflet module when they open,
+      // see also feature_bind_popup() in leaflet_drupal_overrides.js.
 
       // Set Permanent Tooltip Visibility.
       this.setPermanentTooltipVisibility(mapid, map);

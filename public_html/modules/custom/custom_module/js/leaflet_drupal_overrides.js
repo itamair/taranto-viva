@@ -134,47 +134,27 @@
       // the feature centroid location.
       let gmaps_links = feature_properties['content_type'] !== 'event' ? self.get_gmaps_links(lat, lng) : '';
       // The popup body: either the rendered entity, or (with the
-      // "#rendered_entity_ajax" popup source) a placeholder that is replaced
-      // by the entity markup loaded via Ajax the first time the popup opens.
+      // "#rendered_entity_ajax" popup source) a placeholder that the Leaflet
+      // module replaces with the entity markup on the first popup opening.
       let popup_body = feature.popup.value;
-      const ajax_url_match = popup_body.match(/data-leaflet-ajax-popup="([^"]+)"/);
+      lFeature.bindPopup(popup_body + gmaps_links, popup_options);
 
-      if (ajax_url_match) {
-        // Rename the attribute, so the Leaflet module's own popupopen handler
-        // skips this popup: it sets the content from the first Ajax command
-        // (data[0].data), which here is a "settings" command and not the
-        // popup markup.
-        popup_body = popup_body.replace('data-leaflet-ajax-popup=', 'data-leaflet-ajax-popup-url=');
-        let ajax_loading = false;
-
-        lFeature.on('popupopen', function (e) {
-          if (ajax_loading || !popup_body.includes('data-leaflet-ajax-popup-url')) {
-            return;
+      // The Leaflet module sets the loaded markup as the whole popup content:
+      // keep it as the popup body, so the Google Maps links set below on each
+      // opening don't reset the popup to the placeholder, and re-append them.
+      if (popup_body.includes('data-leaflet-ajax-popup')) {
+        lFeature.getPopup().on('contentupdate', function (e) {
+          const content = e.target.getContent();
+          if (popup_body.includes('data-leaflet-ajax-popup') &&
+            typeof content === 'string' &&
+            !content.includes('data-leaflet-ajax-popup')) {
+            popup_body = content;
+            if (gmaps_links.length > 0) {
+              e.target.setContent(popup_body + gmaps_links);
+            }
           }
-          ajax_loading = true;
-          const popup = e.popup;
-          Drupal.ajax({url: ajax_url_match[1]}).execute()
-            .done(function (response) {
-              // Pick the "insert" command by name: its position in the
-              // response depends on the attached settings and assets.
-              const insert = Array.isArray(response) ? response.find(function (command) {
-                return command && command.command === 'insert' && typeof command.data === 'string';
-              }) : null;
-              if (insert) {
-                popup_body = insert.data;
-                popup.setContent(popup_body + gmaps_links);
-                if (popup.getElement()) {
-                  Drupal.attachBehaviors(popup.getElement(), window.drupalSettings);
-                }
-              }
-            })
-            .always(function () {
-              ajax_loading = false;
-            });
         });
       }
-
-      lFeature.bindPopup(popup_body + gmaps_links, popup_options);
 
       // In case gmaps_links is not empty.
       if (gmaps_links.length > 0) {
