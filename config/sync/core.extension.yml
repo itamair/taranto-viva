@@ -115,7 +115,6 @@ module:
   markdown: 0
   masquerade: 0
   matomo: 0
-  mcp: 0
   media: 0
   media_image_exif_importer: 0
   media_library: 0
@@ -178,14 +177,6 @@ module:
   tmgmt_content: 0
   tmgmt_translation_outdated: 0
   token: 0
-  tool: 0
-  tool_belt: 0
-  tool_belt_content: 0
-  tool_belt_content_translation: 0
-  tool_belt_entity: 0
-  tool_belt_system: 0
-  tool_belt_user: 0
-  tool_explorer: 0
   toolbar: 0
   translation_views: 0
   typed_data: 0
