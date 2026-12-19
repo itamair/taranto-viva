@@ -4,7 +4,9 @@ status: true
 dependencies:
   module:
     - ai_ckeditor
+    - mcp_server
     - media_library_importer
+    - simple_oauth
 id: content_editor
 label: 'Content Editor'
 weight: -8
@@ -12,4 +14,6 @@ is_admin: null
 permissions:
   - 'Configure media library importer'
   - 'Import files into media library'
+  - 'access mcp server'
+  - 'grant simple_oauth codes'
   - 'use ai ckeditor'

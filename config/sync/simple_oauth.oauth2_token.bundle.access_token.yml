@@ -1,0 +1,8 @@
+uuid: 7c980e18-b966-442c-9e0a-086f0ba334df
+langcode: it
+status: true
+dependencies: {  }
+id: access_token
+label: 'Access Token'
+description: 'The access token type.'
+locked: true

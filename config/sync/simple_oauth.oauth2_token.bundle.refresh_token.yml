@@ -1,0 +1,8 @@
+uuid: b3abe643-c6c7-49d4-89ac-178002d6ca31
+langcode: it
+status: true
+dependencies: {  }
+id: refresh_token
+label: 'Refresh token'
+description: 'The refresh token type.'
+locked: true
