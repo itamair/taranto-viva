@@ -418,18 +418,6 @@ function custom_module_media_insert(MediaInterface $media) {
         ],
       ];
 
-      // Set specific paragraph geoimage data based on field
-      // 'field_project_namespace'.
-      switch ($media->get('field_project_namespace')->target_id) {
-        // If the Media Project Namespace field is
-        // - 'Vaganti' (target_id: 53)
-        // - 'Copenhagen Discovery' (target_id: 55).
-        case 55:
-        case 53:
-          $paragraph_geoimage_data['field_exclude_from_map_bounds'] = FALSE;
-          break;
-      }
-
       // Create the Geoimage Paragraph, referencing the Geoimage Media.
       $paragraph_geoimage = Paragraph::create($paragraph_geoimage_data);
       $paragraph_geoimage->save();
@@ -457,6 +445,18 @@ function custom_module_media_insert(MediaInterface $media) {
 
       // Set the Geoimage Node class as 'opacity-75'.
       $geoimage_node_data['field_classname'] = 'opacity-75';
+
+      // Include the Geoimage Node in the Map Bounds (the field default is
+      // TRUE, i.e. excluded) based on the Media 'field_project_namespace':
+      // - 'Vaganti' (target_id: 53);
+      // - 'Copenhagen Discovery' (target_id: 55).
+      // The field lives on the Geoimage Node, not on the Geoimage Paragraph.
+      switch ($media->get('field_project_namespace')->target_id) {
+        case 55:
+        case 53:
+          $geoimage_node_data['field_exclude_from_map_bounds'] = FALSE;
+          break;
+      }
 
       // Create/Save the Geoimage Node, with Geoimage Paragraph/Geoimage Media.
       $geoimage_node = Node::create($geoimage_node_data);
