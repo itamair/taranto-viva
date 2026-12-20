@@ -1,0 +1,15 @@
+uuid: 6a05b0cc-df9e-495a-ac16-7393d7cb99ae
+langcode: it
+status: true
+dependencies:
+  module:
+    - mcp_server_oauth
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'drupal:content:write'
+      - 'drupal:mcp:connect'
+id: entity_create
+tool_id: 'tool_belt:entity_create'
+description: ''
