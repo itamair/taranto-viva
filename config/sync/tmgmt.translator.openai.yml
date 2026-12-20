@@ -12,8 +12,8 @@ weight: null
 plugin: ai
 settings:
   model_selection_type: ai_tmgmt
-  chat_model: openai__gpt-3.5-turbo
-  tokenizer_model: openai__gpt-3.5-turbo
+  chat_model: openai__gpt-4o
+  tokenizer_model: openai__gpt-4o
   advanced:
     prompt: 'Translate from %source% into %target% language'
     max_tokens: 4096
