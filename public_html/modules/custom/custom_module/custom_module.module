@@ -544,6 +544,9 @@ function custom_module_node_presave(NodeInterface $node) {
   ];
   $values = array_diff_key($values, array_flip($excluded_keys));
 
+  // Human readable label of the node bundle, used in the log messages.
+  $bundle_label = $node->type->entity?->label() ?? $node->bundle();
+
   try {
     // addTranslation() only applies the values of translatable fields;
     // untranslatable ones are shared among translations by definition.
@@ -558,14 +561,16 @@ function custom_module_node_presave(NodeInterface $node) {
       $metadata->setOutdated(TRUE);
     }
 
-    \Drupal::logger('custom_module')->info('Territorial Report "@title": @target translation automatically created from @source.', [
+    \Drupal::logger('custom_module')->info('@bundle "@title": @target translation automatically created from @source.', [
+      '@bundle' => $bundle_label,
       '@title' => $node->label(),
       '@target' => strtoupper($target_langcode),
       '@source' => strtoupper($source_langcode),
     ]);
   }
   catch (\Exception $e) {
-    \Drupal::logger('custom_module')->error('Territorial Report "@title": unable to create the @target translation: @message', [
+    \Drupal::logger('custom_module')->error('@bundle "@title": unable to create the @target translation: @message', [
+      '@bundle' => $bundle_label,
       '@title' => $node->label(),
       '@target' => strtoupper($target_langcode),
       '@message' => $e->getMessage(),
