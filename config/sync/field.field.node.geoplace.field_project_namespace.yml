@@ -6,13 +6,13 @@ dependencies:
     - field.storage.node.field_project_namespace
     - node.type.geoplace
     - taxonomy.vocabulary.project_namespace
+  content:
+    - 'taxonomy_term:project_namespace:3463a0e6-4f97-414a-a185-64a79b7a2082'
   module:
     - ai_translate
     - tmgmt_content
 third_party_settings:
   ai_translate:
-    entity_reference:
-      translate_references: default
     translate_references: default
   tmgmt_content:
     excluded: false
@@ -24,7 +24,9 @@ label: 'Project Namespace'
 description: ''
 required: true
 translatable: false
-default_value: {  }
+default_value:
+  -
+    target_uuid: 3463a0e6-4f97-414a-a185-64a79b7a2082
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'
@@ -34,6 +36,6 @@ settings:
     sort:
       field: name
       direction: asc
-    auto_create: true
+    auto_create: false
     auto_create_bundle: ''
 field_type: entity_reference
