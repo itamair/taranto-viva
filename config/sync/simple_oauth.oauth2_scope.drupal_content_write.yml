@@ -1,0 +1,22 @@
+uuid: d62e58f5-d822-403c-b581-3483eb080bd5
+langcode: en
+status: true
+dependencies: {  }
+id: drupal_content_write
+name: 'drupal:content:write'
+description: 'Write Contents as an editor role'
+grant_types:
+  refresh_token:
+    status: true
+    description: ''
+  authorization_code:
+    status: true
+    description: ''
+  client_credentials:
+    status: false
+    description: ''
+umbrella: false
+parent: _none
+granularity_id: role
+granularity_configuration:
+  role: content_editor

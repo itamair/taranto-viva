@@ -22,10 +22,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build/Lint/Test Commands
 - **Build**: `ddev composer install`
 - **Install**: `ddev drush site:install --existing-config`
-- **Lint**: `phpcs --standard=Drupal path/to/file` (no phpcs.xml at project root)
-- **Static Analysis**: `phpstan` (config at `/phpstan.neon`; note: references `web/` paths — update if paths change)
-- **Run Single Test**: `phpunit -c public_html/core/phpunit.xml.dist --filter Test path/to/test`
-- If phpcs/phpstan/phpunit are not available: `ddev composer require --dev drupal/core-dev`
+- **Lint**: `ddev exec vendor/bin/phpcs` (Drupal + DrupalPractice standards, rules in `/phpcs.xml.dist`; pass a path to lint one file)
+- **Auto-fix lint**: `ddev exec vendor/bin/phpcbf [path]`
+- **Static Analysis**: `ddev exec vendor/bin/phpstan analyse` (config at `/phpstan.neon`, scans `public_html/modules/custom`)
+- **Run Single Test**: `ddev exec vendor/bin/phpunit -c public_html/core/phpunit.xml.dist --filter Test path/to/test`
+- Run `phpcs` and `phpstan` on changed custom code before finishing a task
+- When adding a new tracked custom module or theme, add its path to `phpcs.xml.dist`
 
 ## Frontend Build (React/Vite)
 Both React apps use Vite and TypeScript. Run from within each directory (no `ddev` needed):

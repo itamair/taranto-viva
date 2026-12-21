@@ -1,0 +1,17 @@
+uuid: 796e3732-3000-4f10-9116-a5b7d314e12f
+langcode: it
+status: true
+dependencies:
+  module:
+    - simple_oauth
+title: 'Delete expired tokens'
+id: simple_oauth_cron
+weight: 0
+module: simple_oauth
+callback: 'simple_oauth#cron'
+scheduler:
+  id: simple
+launcher:
+  id: serial
+logger:
+  id: database

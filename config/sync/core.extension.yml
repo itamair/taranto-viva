@@ -41,6 +41,7 @@ module:
   conditional_fields: 0
   config: 0
   config_translation: 0
+  consumers: 0
   contact: 0
   content_access: 0
   contextual: 0
@@ -94,9 +95,6 @@ module:
   json_field: 0
   jsonapi: 0
   jsonapi_extras: 0
-  jsonrpc: 0
-  jsonrpc_core: 0
-  jsonrpc_discovery: 0
   key: 0
   klaro: 0
   language: 0
@@ -115,6 +113,9 @@ module:
   markdown: 0
   masquerade: 0
   matomo: 0
+  mcp_server: 0
+  mcp_server_oauth: 0
+  mcp_server_tool_bridge: 0
   media: 0
   media_image_exif_importer: 0
   media_library: 0
@@ -160,6 +161,11 @@ module:
   serialization: 0
   shortcut: 0
   simple_crawler: 0
+  simple_oauth: 0
+  simple_oauth_21: 0
+  simple_oauth_client_registration: 0
+  simple_oauth_pkce: 0
+  simple_oauth_server_metadata: 0
   simple_sitemap: 0
   simple_sitemap_engines: 0
   simple_sitemap_views: 0
@@ -177,6 +183,12 @@ module:
   tmgmt_content: 0
   tmgmt_translation_outdated: 0
   token: 0
+  tool: 0
+  tool_belt: 0
+  tool_belt_content: 0
+  tool_belt_entity: 0
+  tool_belt_image_style: 0
+  tool_explorer: 0
   toolbar: 0
   translation_views: 0
   typed_data: 0

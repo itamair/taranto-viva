@@ -1,0 +1,15 @@
+uuid: 4edea108-a5f3-470c-9609-a2d55d7b0a78
+langcode: it
+status: true
+dependencies:
+  module:
+    - mcp_server_oauth
+third_party_settings:
+  mcp_server_oauth:
+    authentication_mode: required
+    scopes:
+      - 'drupal:content:read'
+      - 'drupal:mcp:connect'
+id: entity_update
+tool_id: 'tool_belt:entity_update'
+description: ''

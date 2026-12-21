@@ -1,0 +1,8 @@
+uuid: 613358dd-2126-46af-b8e6-6979bdabc834
+langcode: it
+status: true
+dependencies: {  }
+id: auth_code
+label: 'Auth code'
+description: 'The auth code type.'
+locked: true
