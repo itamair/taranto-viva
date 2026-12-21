@@ -15,7 +15,7 @@ field_name: field_google_maps_address
 entity_type: node
 bundle: geoplace
 label: 'Google Maps Address'
-description: 'Google Maps Address String, for dynamically generating the Google Maps Query Link'
+description: 'Google Maps Address String, that clearly identify the Geoplace on Google Maps'
 required: false
 translatable: false
 default_value: {  }
