@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="taranto_viva">
+  <description>Drupal coding standards for Taranto Viva custom code.</description>
+
+  <!-- Tracked custom code only. -->
+  <file>public_html/modules/custom/agent_ready</file>
+  <file>public_html/modules/custom/custom_layouts</file>
+  <file>public_html/modules/custom/custom_module</file>
+  <file>public_html/modules/custom/geocsm</file>
+  <file>public_html/modules/custom/geofield_311</file>
+  <file>public_html/modules/custom/leaflet_override</file>
+  <file>public_html/modules/custom/react_maplibre_map</file>
+  <file>public_html/themes/taranto_viva</file>
+
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,yml"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+
+  <!-- Build output and third-party code. -->
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/dist/*</exclude-pattern>
+  <exclude-pattern>*/react_app/*</exclude-pattern>
+  <exclude-pattern>*.min.*</exclude-pattern>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- Comments: 80 characters. -->
+  <rule ref="Drupal.Files.LineLength">
+    <properties>
+      <property name="lineLimit" value="80"/>
+    </properties>
+  </rule>
+
+  <!-- Code: 120 characters. -->
+  <rule ref="Generic.Files.LineLength">
+    <properties>
+      <property name="lineLimit" value="120"/>
+      <property name="absoluteLineLimit" value="0"/>
+    </properties>
+  </rule>
+</ruleset>
