@@ -113,6 +113,7 @@
         "drupal/jquery_ui_datepicker": "^2.1",
         "drupal/json_field": "^1.4",
         "drupal/jsonapi_extras": "^3.28",
+        "drupal/jsonrpc": "*",
         "drupal/klaro": "^3.1",
         "drupal/layout_builder_styles": "^2.0",
         "drupal/layout_paragraphs": "^3.0@beta",
